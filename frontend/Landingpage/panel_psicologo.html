@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma - EduAsist</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link href="/frontend/src/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 flex flex-col h-screen">
+
+  <!-- ENCABEZADO -->
+  <header class="w-full bg-blue-500 text-white shadow-md flex items-center justify-between px-6 py-3">
+    <div class="flex items-center space-x-3 relative">
+      <span id="nombreUsuario" class="font-medium text-lg">Cargando...</span>
+
+      <div id="menuUsuario"
+        class="absolute right-0 top-12 bg-white text-gray-700 rounded-md shadow-md w-44 hidden z-10">
+        <ul class="py-2 text-sm">
+          <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Perfil</a></li>
+          <li><a href="#" class="block px-4 py-2 hover:bg-gray-100">Configuración</a></li>
+          <li>
+            <button onclick="cerrarSesion()" class="w-full text-left px-4 py-2 hover:bg-red-100 text-blue-600">Cerrar
+              sesión</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex flex-1">
+    <!-- MENÚ LATERAL -->
+    <aside class="w-72 bg-white shadow-xl h-full flex flex-col">
+      <div class="p-6 border-b border-gray-200">
+        <h1 class="text-xl font-bold text-blue-600">EduAsist</h1>
+        <p class="text-sm text-gray-500">Psicólogo</p>
+      </div>
+
+      <nav class="flex-1 p-4">
+        <ul class="space-y-3">
+          <li><button onclick="mostrarSeccion('cargarExcel')"
+              class="w-full flex items-center gap-3 text-gray-700 hover:bg-blue-100 px-4 py-2 rounded-lg transition">📥
+              Cargar Alumnos (Excel)</button></li>
+          <li><button onclick="mostrarSeccion('listado')"
+              class="w-full flex items-center gap-3 text-gray-700 hover:bg-blue-100 px-4 py-2 rounded-lg transition">👩‍🎓
+              Listado de Estudiantes</button></li>
+          <li><button onclick="mostrarSeccion('asistencia')"
+              class="w-full flex items-center gap-3 text-gray-700 hover:bg-blue-100 px-4 py-2 rounded-lg transition">🗓️
+              Registro de asistencia</button></li>
+          <li><button onclick="mostrarSeccion('asistenciasDia')"
+              class="w-full flex items-center gap-3 text-gray-700 hover:bg-blue-100 px-4 py-2 rounded-lg transition ">🗓️
+              Ver registro de Asistencia</button></li>
+          <li><button onclick="mostrarSeccion('evidenciasTalleres')"
+              class="w-full flex items-center gap-3 text-gray-700 hover:bg-blue-100 px-4 py-2 rounded-lg transition">📸
+              Evidencias Talleres</button></li>
+          <li><button onclick="mostrarSeccion('evidenciasAsesorias')"
+              class="w-full flex items-center gap-3 text-gray-700 hover:bg-blue-100 px-4 py-2 rounded-lg transition">📸
+              Evidencias de Asesorías</button></li>
+          <li>
+            <button onclick="mostrarSeccion('evidencias_mostrar')"
+              class="w-full flex items-center gap-3 text-gray-700 hover:bg-blue-100 px-4 py-2 rounded-lg transition">
+              📸 Ver Evidencias
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="p-4 border-t border-gray-200">
+        <button onclick="cerrarSesion()"
+          class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg transition">Cerrar
+          Sesión</button>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 p-10 overflow-y-auto">
+
+      <!-- Sección: Cargar alumnos desde Excel -->
+      <section id="cargarExcel" class="">
+        <h2 class="text-4xl font-bold text-blue-600 mb-4">Cargar Alumnos por Excel</h2>
+
+        <div class="bg-white p-6 rounded-xl shadow-md space-y-4 border border-gray-200">
+
+          <!-- Seleccionar institución -->
+          <div>
+            <label class="block font-semibold mb-2">Seleccione institución</label>
+            <select id="institucionUpload"
+              class="border border-gray-300 px-3 py-2 rounded-lg w-full focus:ring-2 focus:ring-blue-400 focus:outline-none"
+              required>
+              <option value="">Seleccione institución</option>
+            </select>
+          </div>
+
+          <!-- Upload Excel -->
+          <div>
+            <label class="block font-semibold mb-2">Archivo Excel (.xlsx o .xls)</label>
+            <input id="fileInput" type="file" accept=".xlsx,.xls"
+              class="block w-full border border-gray-300 px-3 py-2 rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100" />
+            <p class="text-sm text-gray-500 mt-1">
+              Debe incluir columnas: <strong>Código, Apellidos, Nombres, Ciclo</strong>
+            </p>
+          </div>
+
+          <!-- Botón (oculto al inicio) -->
+          <button id="uploadBtn"
+            class="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-semibold shadow-md transition opacity-0 pointer-events-none">
+            Subir archivo
+          </button>
+
+          <!-- Resultado de carga -->
+          <div id="uploadResult" class="mt-4 text-sm"></div>
+
+        </div>
+      </section>
+
+
+
+      <!-- Sección: Listado de estudiantes -->
+      <section id="listado" class="hidden">
+        <h2 class="text-4xl font-bold text-blue-600 mb-4">Listado de Estudiantes</h2>
+
+        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 space-y-4">
+
+          <!-- Seleccionar institución -->
+          <div>
+            <label class="block font-semibold mb-2">Institución</label>
+            <select id="institucionListado" class="border border-gray-300 px-3 py-2 rounded-lg w-full">
+              <option value="">Seleccione institución</option>
+            </select>
+          </div>
+
+          <!-- Filtro Ciclo -->
+          <div>
+            <label class="block font-semibold mb-2">Ciclo</label>
+            <select id="cicloListado" class="border border-gray-300 px-3 py-2 rounded-lg w-full">
+              <option value="">Todos</option>
+              <option value="Ciclo 5">Ciclo 5</option>
+              <option value="Ciclo 6">Ciclo 6</option>
+            </select>
+          </div>
+
+          <div id="resultadoEstudiantes" class="mt-4"></div>
+
+          <table id="tablaEstudiantes" class="w-full mt-4 border-collapse hidden">
+            <thead>
+              <tr class="bg-blue-100">
+                <th class="border p-2">Código</th>
+                <th class="border p-2">Apellidos</th>
+                <th class="border p-2">Nombres</th>
+                <th class="border p-2">Ciclo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Sección: Asistencia -->
+      <section id="asistencia" class="hidden">
+        <h2 class="text-4xl font-bold text-blue-600 mb-4">Registro de Asistencia</h2>
+
+        <div class="bg-white p-6 rounded-lg shadow-md space-y-4">
+
+          <label class="block font-semibold">Institución:</label>
+          <select id="institucionAsistencia" class="border border-gray-300 p-2 rounded w-full"
+            onchange="renderAttendance()"></select>
+
+          <label class="block font-semibold mt-4">Ciclo:</label>
+          <select id="cicloAsistencia" class="border border-gray-300 px-3 py-2 rounded-lg w-full">
+            <option value="Ciclo 5">Ciclo 5</option>
+            <option value="Ciclo 6">Ciclo 6</option>
+          </select>
+
+
+          <label class="block font-semibold">Fecha:</label>
+          <input type="date" id="fechaAsistencia" class="border border-gray-300 p-2 rounded w-full" />
+
+          <table class="w-full border text-sm mt-4">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="border px-2 py-1">Código</th>
+                <th class="border px-2 py-1">Apellidos</th>
+                <th class="border px-2 py-1">Nombres</th>
+                <th class="border px-2 py-1">Asistencia</th>
+              </tr>
+            </thead>
+            <tbody id="attendanceBody"></tbody>
+          </table>
+
+          <button onclick="guardarAsistencia()" class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+            Guardar Asistencia
+          </button>
+        </div>
+      </section>
+
+      <!-- Sección: Mostrar Asistencias del Día -->
+      <section id="asistenciasDia" class="hidden mt-10">
+        <h2 class="text-4xl font-bold text-blue-600 mb-4">Asistencias Registradas</h2>
+
+        <div class="bg-white p-6 rounded-xl shadow-md border border-gray-200 space-y-4">
+
+          <!-- Seleccionar institución -->
+          <div>
+            <label class="block font-semibold mb-2">Institución</label>
+            <select id="institucionAsistencias" class="border border-gray-300 px-3 py-2 rounded-lg w-full">
+              <option value="">Seleccione institución</option>
+            </select>
+          </div>
+
+          <!-- Seleccionar fecha -->
+          <!-- Seleccionar rango -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block font-semibold mb-2">Rango</label>
+              <select id="rangoAsistencias" class="border border-gray-300 px-3 py-2 rounded-lg w-full">
+                <option value="dia">Un día</option>
+                <option value="semana">Una semana</option>
+                <option value="mes">Un mes</option>
+                <option value="todo">Todo el proceso</option>
+              </select>
+            </div>
+
+            <!-- Fecha inicial -->
+            <div>
+              <label class="block font-semibold mb-2">Fecha</label>
+              <input type="date" id="fechaInicioAsistencias"
+                class="border border-gray-300 px-3 py-2 rounded-lg w-full" />
+            </div>
+          </div>
+
+          <!-- Seleccionar ciclo -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block font-semibold mb-2">Ciclo</label>
+              <select id="cicloAsistencias" class="border border-gray-300 px-3 py-2 rounded-lg w-full">
+                <option value="">Todos</option>
+                <option value="Ciclo 5">Ciclo 5</option>
+                <option value="Ciclo 6">Ciclo 6</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold mb-2">Estado</label>
+              <select id="estadoAsistencias" class="border border-gray-300 px-3 py-2 rounded-lg w-full">
+                <option value="">Todos</option>
+                <option value="Presente">Presente</option>
+                <option value="Ausente">Ausente</option>
+                <option value="Justificado">Justificado</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div id="resultadoAsistencias" class="mt-4"></div>
+
+          <table id="tablaAsistencias" class="w-full mt-4 border-collapse hidden">
+            <thead>
+              <tr class="bg-blue-100">
+                <th class="border p-2">Código</th>
+                <th class="border p-2">Apellidos</th>
+                <th class="border p-2">Nombres</th>
+                <th class="border p-2">Estado</th>
+                <th class="border p-2">Ciclo</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Sección: Evidencias Talleres-->
+      <section id="evidenciasTalleres" class="hidden">
+        <h2 class="text-4xl font-bold text-blue-600 mb-4">Evidencias de Talleres</h2>
+
+        <div class="bg-white p-6 rounded-lg shadow-md space-y-4">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block mb-1 text-sm">Institución:</label>
+              <select id="instEvidTalleres" class="border border-gray-300 p-2 rounded w-full"></select>
+
+            </div>
+            <div>
+              <label class="block mb-1 text-sm">Ciclo:</label>
+              <select id="cicloEvidTalleres" class="border border-gray-300 p-2 rounded w-full">
+                <option value="Ciclo 5">Ciclo 5</option>
+                <option value="Ciclo 6">Ciclo 6</option>
+              </select>
+            </div>
+            <div>
+              <label class="block mb-1 text-sm">Fecha:</label>
+              <input type="date" id="fechaEvidTalleres" class="border border-gray-300 p-2 rounded w-full">
+            </div>
+            <div>
+              <label class="block mb-1 text-sm">Hora:</label>
+              <input type="time" id="horaEvidTalleres" class="border border-gray-300 p-2 rounded w-full">
+            </div>
+          </div>
+
+          <div>
+            <label class="block mb-1 text-sm mt-2">Descripción del día:</label>
+            <textarea id="descEvidTalleres" rows="3" class="border border-gray-300 p-2 rounded w-full"></textarea>
+          </div>
+
+          <div>
+            <label class="block mb-1 text-sm">Subir listado de asistencia:</label>
+            <input type="file" id="fotoEvidTalleres" multiple class="border border-gray-300 p-2 rounded w-full">
+          </div>
+
+          <div>
+            <label class="block mb-1 text-sm">Subir foto:</label>
+            <input type="file" id="fotoEvidTalleresFoto" multiple class="border border-gray-300 p-2 rounded w-full">
+          </div>
+
+          <button onclick="guardarEvidenciaTalleres()"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+            Guardar Evidencia
+          </button>
+        </div>
+
+        <div id="listaEvidenciasTalleres" class="mt-6 space-y-4"></div>
+      </section>
+
+      <!-- Sección: Evidencias de Asesorías -->
+      <section id="evidenciasAsesorias" class="hidden">
+        <h2 class="text-4xl font-bold text-blue-600 mb-4">Evidencias de asesorías</h2>
+
+        <div class="bg-white p-6 rounded-lg shadow-md space-y-4">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block mb-1 text-sm">Institución:</label>
+              <select id="instEvidAse" class="border border-gray-300 p-2 rounded w-full"></select>
+
+            </div>
+            <div>
+              <label class="block mb-1 text-sm">Ciclo:</label>
+              <select id="cicloEvidAse" class="border border-gray-300 p-2 rounded w-full">
+                <option value="Ciclo 5">Ciclo 5</option>
+                <option value="Ciclo 6">Ciclo 6</option>
+              </select>
+            </div>
+            <div>
+              <label class="block mb-1 text-sm">Fecha:</label>
+              <input type="date" id="fechaEvidAse" class="border border-gray-300 p-2 rounded w-full">
+            </div>
+            <div>
+              <label class="block mb-1 text-sm">Hora:</label>
+              <input type="time" id="horaEvidAse" class="border border-gray-300 p-2 rounded w-full">
+            </div>
+          </div>
+
+          <div>
+            <label class="block mb-1 text-sm mt-2">Descripción del día:</label>
+            <textarea id="descEvidAse" rows="3" class="border border-gray-300 p-2 rounded w-full"></textarea>
+          </div>
+
+          <div>
+            <label class="block mb-1 text-sm">Subir listado de asistencia:</label>
+            <input type="file" id="fotoEvidAse" multiple class="border border-gray-300 p-2 rounded w-full">
+          </div>
+
+          <div>
+            <label class="block mb-1 text-sm">Subir foto:</label>
+            <input type="file" id="fotoEvidAseFoto" multiple class="border border-gray-300 p-2 rounded w-full">
+          </div>
+
+          <button onclick="guardarEvidenciaAsesorias()"
+            class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
+            Guardar Evidencia
+          </button>
+        </div>
+
+        <div id="listaEvidenciasAse" class="mt-6 space-y-4"></div>
+      </section>
+
+      <section id="evidencias_mostrar" class="hidden">
+
+        <h2 class="font-bold mb-4 text-4xl text-blue-600">Evidencias</h2>
+
+        <select id="tipoEvidencia" class="border p-2 mb-2">
+          <option value="">Seleccione tipo</option>
+          <option value="talleres">Talleres</option>
+          <option value="asesorias">Asesorías</option>
+        </select>
+
+        <input id="fechaEvidencia" type="date" class="border p-2 mb-2">
+
+
+        <button id="buscarEvidencias" class="bg-blue-500 p-2 text-white rounded">
+          Buscar
+        </button>
+
+        <div id="listaEvidencias" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white shadow text-center text-gray-500 text-sm py-3">
+    © 2025 Plataforma EduAsist — Gestión de Asistencia y Acompañamiento
+  </footer>
+
+  <script type="module" src="../scripts/auth.js"></script>
+  <script type="module" src="../scripts/excel.js"></script>
+  <script type="module" src="../scripts/listado.js"></script>
+  <script type="module" src="../scripts/asistencia.js"></script>
+  <script type="module" src="../scripts/evidencias_talleres.js"></script>
+  <script type="module" src="../scripts/evidencias_asesorias.js"></script>
+  <script type="module" src="../scripts/asistencias_consulta.js"></script>
+  <script type="module" src="../scripts/ver_evidencias.js"></script>
+
+  <div id="toastContainer" class="fixed top-10 left-1/2 -translate-x-1/2 z-50 space-y-2"></div>
+  
+  <div id="modalImagen" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+    <img id="imagenGrande" class="max-w-4xl max-h-[90vh] rounded shadow-lg">
+  </div>
+
+</body>
+
+</html>

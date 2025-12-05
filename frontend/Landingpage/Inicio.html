@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link href="/frontend/src/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <!-- Botón de regreso -->
+    <a href="index.html"
+        class="absolute top-4 left-4 flex items-center gap-2 text-blue-700 hover:text-blue-900 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span class="font-medium">Volver</span>
+    </a>
+
+    <!-- Contenedor principal -->
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-8">
+        <!-- Título -->
+        <h1 class="text-2xl font-semibold text-gray-800 text-center mb-6">Iniciar Sesión</h1>
+
+        <!-- FORMULARIO DE LOGIN -->
+        <form id="inicioForm" class="space-y-5" method="POST">
+            <!-- Campo de correo -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Usuario o correo</label>
+                <input id="correo" name="correo" type="text" placeholder="Ingresa tu usuario o correo" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+                    focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required>
+            </div>
+
+            <!-- Campo de contraseña -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Contraseña</label>
+                <input id="contraseña" name="contraseña" type="password" placeholder="••••••••" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+                    focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required>
+            </div>
+
+            <!-- Botón de inicio de sesión -->
+            <button type="submit"
+                class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg shadow-md transition duration-300">
+                Iniciar Sesión
+            </button>
+
+            <!-- Enlace para registrarse -->
+            <div class="text-center">
+                <a href="registrar.html" class="text-sm text-blue-600 font-semibold hover:underline">
+                    ¿No tienes cuenta? <span class="font-bold">Regístrate</span>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- SCRIPT DE VALIDACIÓN Y REDIRECCIÓN -->
+    <script>
+        document.getElementById("inicioForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const correo = document.getElementById("correo").value;
+            const contraseña = document.getElementById("contraseña").value;
+
+            try {
+                const response = await fetch("http://localhost:5000/api/autenticacion/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ correo, contraseña })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    alert(data.error || "Credenciales incorrectas.");
+                    return;
+                }
+
+                // Guardar token
+                localStorage.setItem("token", data.token);
+
+                // Guardar instituciones (solo profesores)
+                if (data.instituciones) {
+                    localStorage.setItem("instituciones", JSON.stringify(data.instituciones));
+                }
+
+                // Guardar el tipo de usuario
+                localStorage.setItem("tipo", data.tipo);
+
+                // ⬇️ REDIRECCIÓN SEGÚN EL TIPO
+                if (data.tipo === "profesores") {
+                    window.location.href = "panel_profesor.html";
+                }
+                else if (data.tipo === "psicologos") {
+                    window.location.href = "panel_psicologo.html";
+                }
+                else {
+                    alert("⚠️ Tipo de usuario desconocido.");
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert("Error de conexión con el servidor.");
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

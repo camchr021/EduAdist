@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registrar Profesor</title>
+  <link href="/frontend/src/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+  <!-- Botón de regreso -->
+  <a href="index.html"
+    class="absolute top-4 left-4 flex items-center gap-2 text-blue-700 hover:text-blue-900 transition">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+      stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    <span class="font-medium">Volver</span>
+  </a>
+
+  <!-- Contenedor principal -->
+  <main class="flex-grow flex items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg p-8">
+      <!-- Título -->
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Registrar Profesor</h2>
+
+      <form id="registroForm" class="space-y-5">
+
+        <!-- Nombre y Apellidos -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Nombre</label>
+            <input id="nombre" type="text" placeholder="Juan" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+                focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700">Apellidos</label>
+            <input id="apellidos" type="text" placeholder="Pérez" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+                focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+          </div>
+        </div>
+
+        <!-- Cédula -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Cédula</label>
+          <input id="cedula" type="number" placeholder="1234567890" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+        </div>
+
+        <!-- Teléfono -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Teléfono</label>
+          <input id="telefono" type="tel" placeholder="3001234567" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+        </div>
+
+        <!-- Nombre de usuario -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Nombre de usuario</label>
+          <input id="usuario" type="text" placeholder="juanperez01" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+        </div>
+
+        <div>
+          <label class="block text-gray-700 font-semibold mb-2">Institución</label>
+          <select id="institucionesSelect" name="institucion" multiple
+            class="w-full rounded-md border border-gray-300 px-4 py-3 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
+            required>
+
+            <!-- Opciones cargadas dinámicamente -->
+          </select>
+        </div>
+
+        <!-- Área del profesor -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Área del profesor</label>
+          <select id="area" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required>
+            <option value="">Seleccione un área</option>
+            <option value="matematicas">Matemáticas</option>
+            <option value="naturales">Ciencias</option>
+            <option value="lengua">Lengua Castellana</option>
+            <option value="ingles">Inglés</option>
+            <option value="sociales">Ciencias Sociales</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Email</label>
+          <input id="email" type="email" placeholder="correo@colegio.edu" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+        </div>
+
+        <!-- Confirmar Email -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Vuelva a escribir Email</label>
+          <input id="emailConfirm" type="email" placeholder="correo@colegio.edu" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+        </div>
+
+        <!-- Sexo -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Sexo</label>
+          <div class="flex items-center space-x-6 mt-1">
+            <label class="flex items-center space-x-2">
+              <input type="radio" name="sexo" value="hombre" class="text-blue-600 focus:ring-blue-500" required />
+              <span>Hombre</span>
+            </label>
+            <label class="flex items-center space-x-2">
+              <input type="radio" name="sexo" value="mujer" class="text-blue-600 focus:ring-blue-500" />
+              <span>Mujer</span>
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="radio" name="sexo" value="no-binario"
+                class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300" />
+              No binario
+            </label>
+          </div>
+        </div>
+
+        <!-- Contraseña -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Contraseña</label>
+          <input id="password" type="password" placeholder="********" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+        </div>
+
+        <!-- Confirmar Contraseña -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Volver a introducir contraseña</label>
+          <input id="passwordConfirm" type="password" placeholder="********" class="mt-1 block w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none" required />
+        </div>
+
+        <!-- Botón para iniciar sesión -->
+        <div class="text-center mt-4">
+          <a href="inicio.html" class="text-sm text-blue-600 font-semibold hover:underline">
+            ¿Ya tienes cuenta? <span class="font-bold">Inicia sesión</span>
+          </a>
+        </div>
+
+        <!-- Política y Términos -->
+        <p class="text-xs text-gray-500 text-center">
+          Al hacer clic en <span class="font-semibold">"Registro"</span>, aceptas nuestra
+          <a href="#" class="text-blue-600 hover:underline">Política de Privacidad</a>
+          y nuestros
+          <a href="#" class="text-blue-600 hover:underline">Términos de Uso</a>.
+        </p>
+
+        <!-- Botón Registro -->
+        <button type="submit"
+          class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-lg shadow-md transition duration-300">
+          REGISTRAR
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="bg-blue-700 text-white text-center py-6 mt-8">
+    © 2025 EduAsist — Todos los derechos reservados
+  </footer>
+
+
+  <script>
+
+    async function cargarInstituciones() {
+      try {
+        const res = await fetch("http://localhost:5000/api/autenticacion/obtenerInstituciones");
+        const data = await res.json();
+
+        const select = document.getElementById("institucionesSelect");
+
+        data.forEach(inst => {
+          const option = document.createElement("option");
+          option.value = inst.id_institucion;   // id como value
+          option.textContent = inst.nombre_institucion;     // nombre visible
+          select.appendChild(option);
+        });
+      } catch (err) {
+        console.error("Error cargando instituciones:", err);
+      }
+    }
+
+    cargarInstituciones();
+
+
+    document.getElementById('registroForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value;
+      const emailConfirm = document.getElementById('emailConfirm').value;
+      if (email !== emailConfirm) {
+        alert("❌ Los correos no coinciden");
+        return;
+      }
+
+      const password = document.getElementById('password').value;
+      const passwordConfirm = document.getElementById('passwordConfirm').value;
+      if (password !== passwordConfirm) {
+        alert("❌ Las contraseñas no coinciden");
+        return;
+      }
+
+      const genero = document.querySelector('input[name="sexo"]:checked')?.value;
+      if (!genero) {
+        alert("❌ Debes seleccionar un sexo");
+        return;
+      }
+
+      const institucionesSelect = document.getElementById('institucionesSelect');
+      const instituciones = Array.from(institucionesSelect.selectedOptions).map(opt => opt.value);
+
+      if (instituciones.length === 0) {
+        alert("❌ Debes seleccionar al menos una institución");
+        return;
+      }
+
+      const body = {
+        nombre: document.getElementById('nombre').value,
+        apellido: document.getElementById('apellidos').value,
+        nombre_usuario: email.split('@')[0], // ejemplo: antes del @
+        correo: email,
+        telefono: document.getElementById('telefono').value, 
+        cedula: document.getElementById('cedula').value,
+        genero: document.querySelector('input[name="sexo"]:checked').value,
+        contrasena: password,
+        area: document.getElementById('area').value,// igual, puedes poner un valor por defecto
+        instituciones
+      };
+
+      try {
+        const res = await fetch('http://localhost:5000/api/autenticacion/registerProf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          alert('✅ Registro exitoso');
+          window.location.href = "inicio.html";
+        } else {
+          alert('❌ Error: ' + (data.error || 'No se pudo registrar'));
+        }
+      } catch (err) {
+        alert('❌ No se pudo conectar con la API');
+        console.error(err);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

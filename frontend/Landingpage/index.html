@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Asistencia Escolar</title>
+    <link href="/frontend/src/output.css" rel="stylesheet">
+</head>
+<body class="bg-blue-100 text-gray-900">
+
+    <!-- NAVBAR -->
+    <header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+            <h1 class="text-2xl font-bold text-blue-600">EduAsist</h1>
+            <nav class="hidden md:flex gap-6 text-gray-700">
+                <a href="#funciones" class="hover:text-blue-300">Funcionalidades</a>
+                <a href="#informes" class="hover:text-blue-300">Informes</a>
+                <a href="#contacto" class="hover:text-blue-300">Contacto</a>
+            </nav>
+            <div class="flex gap-3">
+                <a href="Inicio.html" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-900">Iniciar Sesión</a>
+                <a href="registrar.html" class="px-4 py-2 border border-blue-600 text-blue-600 rounded-lg hover:bg-blue-600 hover:text-white">Registrarse</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="pt-32 bg-linear-to-r from-blue-900 to-indigo-400 text-white">
+        <div class="max-w-6xl mx-auto text-center px-6 py-20">
+            <h2 class="text-4xl md:text-6xl font-bold mb-6">Sistema de Registro de Asistencia Escolar</h2>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto">
+                Gestiona la asistencia de estudiantes, genera informes detallados y organiza la información de profesores, psicólogos y administradores.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="registro.html" class="px-6 py-3 bg-white text-blue-700 font-semibold rounded-lg shadow hover:bg-gray-100">Comenzar Ahora</a>
+                <a href="#funciones" class="px-6 py-3 bg-blue-800 rounded-lg font-semibold hover:bg-blue-900">Saber Más</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUNCIONALIDADES -->
+    <section id="funciones" class="max-w-7xl mx-auto px-6 py-20">
+        <h3 class="text-3xl font-bold text-center text-gray-800 mb-12">Funcionalidades principales</h3>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+            <div class="bg-white shadow-lg rounded-xl p-6 hover:shadow-2xl transition">
+                <h4 class="text-xl font-semibold mb-3 text-blue-600">Gestión de Asistencia</h4>
+                <p>Registra la asistencia de estudiantes de manera rápida y organizada.</p>
+            </div>
+            <div class="bg-white shadow-lg rounded-xl p-6 hover:shadow-2xl transition">
+                <h4 class="text-xl font-semibold mb-3 text-blue-600">Informes Detallados</h4>
+                <p>Genera reportes de asistencia por curso, colegio o estudiante en segundos.</p>
+            </div>
+            <div class="bg-white shadow-lg rounded-xl p-6 hover:shadow-2xl transition">
+                <h4 class="text-xl font-semibold mb-3 text-blue-600">Múltiples Roles</h4>
+                <p>Control de acceso para administradores, profesores y psicólogos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMES -->
+    <section id="informes" class="bg-gray-100 py-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h3 class="text-3xl font-bold text-gray-800 mb-6">Informes Inteligentes</h3>
+            <p class="text-gray-600 mb-10 max-w-3xl mx-auto">
+                Visualiza estadísticas en tiempo real sobre la asistencia, descarga reportes en PDF o Excel y mantén todo bajo control.
+            </p>
+            <img src="https://i.ibb.co/d7V1Rpq/dashboard.png" alt="Dashboard de informes" class="rounded-xl shadow-lg mx-auto">
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="max-w-4xl mx-auto px-6 py-20 text-center">
+        <h3 class="text-3xl font-bold text-gray-800 mb-4">Contáctanos</h3>
+        <p class="text-gray-600 mb-8">¿Tienes dudas? Escríbenos y te ayudaremos a implementar la solución en tu colegio.</p>
+        <a href="mailto:soporte@eduassist.com" class="px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700">Enviar Correo</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-blue-700 text-white text-center py-6">
+        © 2025 EduAsist — Todos los derechos reservados
+    </footer>
+</body>
+</html>
