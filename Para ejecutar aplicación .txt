@@ -1,0 +1,102 @@
+readme
+
+# Plataforma de Gestión de Asistencia y Acompañamiento Escolar
+
+Plataforma web para la gestión de asistencia, seguimiento académico y acompañamiento integral de estudiantes en rezago escolar.  
+El sistema está diseñado para apoyar a instituciones educativas en el control de asistencia, el registro de evidencias, el seguimiento de estudiantes con dificultades académicas y la centralización de la información para la toma de decisiones oportunas.
+
+La plataforma integra un frontend web y un backend con API REST conectados a una base de datos relacional, permitiendo una gestión organizada, segura y eficiente de la información académica.
+
+<br>
+
+## Proyecto construido con
+
+### Backend
+- Node.js  
+- Express  
+- PostgreSQL  
+- JSON Web Token (JWT)  
+- Multer  
+- XLSX  
+
+### Frontend
+- HTML5  
+- TailwindCSS  
+- JavaScript  
+
+<br>
+
+## Dependencias del backend
+
+bcrypt
+cors
+dotenv
+express
+jsonwebtoken
+multer
+pg
+postgres
+xlsx
+
+<br>
+
+## Ejecutar el proyecto de forma local
+
+### Paso 1: Clonar el repositorio
+
+<br>
+
+### Paso 2: Crear la base de datos
+
+- Crear una base de datos en PostgreSQL  
+- Importar el archivo SQL del proyecto (si aplica)  
+- Verificar la estructura de tablas  
+
+<br>
+
+### Paso 3: Crear el archivo `.env`
+
+Crear un archivo `.env` en la carpeta del backend en donde se encontrarán las cadenas de conexión a la base de datos postgre.
+
+
+### Paso 4: Instalar dependencias 
+
+Ubicarse en la carpeta del backend y ejecutar:
+
+npm install
+
+También se deben instalar las dependencias que se encuentran en la lista anterior
+
+Para ejecutar tailwind y poder editar el front-end se deben instalar las siguientes dependencias dentro del directorio "Front-End"
+
+```
+npm install tailwindcss @tailwindcss/cli
+
+```
+
+<br>
+
+### Paso 5: Ejecutar el backend y frontend
+
+Para correr el backend se debe ejecutar en una terminal el comando.
+
+```
+node index.js
+```
+
+El servidor se ejecutará por defecto en:
+
+http://localhost:5000
+
+<br>
+
+Para ejecutar el front-end y poder editarlo usando Tailwind CLI ejecuta en otra terminal el comando.
+
+```
+npm run dev
+```
+
+Posteriormente, abre el archivo `index.html` usando Live Server o un servidor local 
+
+
+<br>
